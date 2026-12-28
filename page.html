@@ -216,7 +216,7 @@ const fit=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!im.naturalWidth)re
 Object.assign(d.style,{left:ox+148*kx+'px',top:oy+492*ky+'px',width:460*kx+'px',height:92*ky+'px'});
 t.removeAttribute('textLength');if(t.getComputedTextLength()>360){t.setAttribute('textLength','360');t.setAttribute('lengthAdjust','spacingAndGlyphs')}};
 new ResizeObserver(fit).observe(c);im.addEventListener('load',fit);fit();if(document.fonts){document.fonts.load('39px "GV Name"').then(fit);document.fonts.ready.then(fit)}})();
-const log=()=>{if(!SCRIPT_URL.startsWith('https://'))return;fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({guest:g||'Unknown',device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'Mobile':'Desktop'})}).catch(()=>{})};
+const log=async()=>{if(!SCRIPT_URL.startsWith('https://'))return;const city=await Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(j=>[j.city,j.region,j.country].filter(Boolean).join(', ')).catch(()=>''),new Promise(r=>setTimeout(r,2500,''))]);fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({guest:g||'Unknown',device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'Mobile':'Desktop',city})}).catch(()=>{})};
 document.getElementById('seal').addEventListener('click',log,{once:true});
 })()</script>
 </body></html>
