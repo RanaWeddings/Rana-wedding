@@ -219,4 +219,17 @@ document.getElementById('close').addEventListener('click',()=>{open=false;b.hidd
 b.onclick=()=>{on=a.paused;on?play():a.pause()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(open&&on)play()})})()</script>
 
+<script>(()=>{const p=new URLSearchParams(location.search).get('p');if(!p)return;
+const ok=[...'m12w'].map(c=>p.includes(c));if(!ok.includes(true)||!ok.includes(false))return;
+const list=[0,1,2,3].filter(i=>ok[i]),hide=e=>e&&e.style.setProperty('display','none','important');
+const sec=[...document.querySelectorAll('#ev section')],tab=[...document.querySelectorAll('#tabs .tb')];
+let left=50-(list.length*19.49+(list.length-1)*1.27)/2;
+[0,1,2,3].forEach(i=>{if(ok[i]){tab[i].style.setProperty('left',left+'%','important');left+=20.76}else{hide(sec[i]);hide(tab[i])}});
+['#cal .act a','#cl a'].forEach(q=>document.querySelectorAll(q).forEach((a,i)=>{if(!ok[i])hide(a)}));
+const W=document.getElementById('ev');let x0=0;
+W.ontouchstart=e=>x0=e.changedTouches[0].clientX;
+W.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)<=50)return;const k=Math.max(0,Math.min(list.length-1,list.indexOf(n)+(d<0?1:-1)));show(list[k]);pick(n)};
+if(list.length<2)hide(document.querySelector('.hint'));
+show(list[0]);pick(list[0]);
+})()</script>
 </body></html>
