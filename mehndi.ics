@@ -18,8 +18,8 @@ DTSTAMP:20261225T000000Z
 DTSTART;TZID=Asia/Karachi:20270108T180000
 DTEND;TZID=Asia/Karachi:20270108T223000
 SUMMARY:Mehndi of Rana Mohsan & Rana Farrukh (6:00 PM Pakistan time)
-LOCATION:https://maps.app.goo.gl/DnYTGa81X8MNmVkj6
-DESCRIPTION:Location: https://maps.app.goo.gl/DnYTGa81X8MNmVkj6
+LOCATION:Rana House\, 58CM+G26\, Nuinke\, Pakistan
+DESCRIPTION:Rana House map - tap this link:\nhttps://maps.app.goo.gl/DnYTGa81X8MNmVkj6
 URL:https://maps.app.goo.gl/DnYTGa81X8MNmVkj6
 BEGIN:VALARM
 ACTION:DISPLAY
