@@ -23,18 +23,63 @@ DESCRIPTION:Location: https://www.google.com/maps/search/?api=1&query=CHEEMA%20P
 URL:https://www.google.com/maps/search/?api=1&query=CHEEMA%20PALACE%2C%20Bilalpur&query_place_id=ChIJpeYnVQDTHjkR8m_mmKtbCYA
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Walima of Rana Mohsan & Rana Farrukh tomorrow
+DESCRIPTION:Walima in 12 hours
+TRIGGER:-PT12H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
+DESCRIPTION:Walima in 6 hours
+TRIGGER:-PT6H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walima in 3 hours
 TRIGGER:-PT3H
-DESCRIPTION:Walima of Rana Mohsan & Rana Farrukh in 3 hours
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
+DESCRIPTION:Walima in 1 hour
 TRIGGER:-PT1H
-DESCRIPTION:Walima of Rana Mohsan & Rana Farrukh in 1 hour
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walima: arriving soon - get directions
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walima: arrival time
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:walima-lunch-2027@rana-wedding
+DTSTAMP:20261231T000000Z
+DTSTART;TZID=Asia/Karachi:20270111T140000
+DTEND;TZID=Asia/Karachi:20270111T142500
+SUMMARY:Walima - Lunch
+LOCATION:Cheema Palace\, Deewan Road\, Near Bilal Pur\, Gujranwala
+DESCRIPTION:Location: https://www.google.com/maps/search/?api=1&query=CHEEMA%20PALACE%2C%20Bilalpur&query_place_id=ChIJpeYnVQDTHjkR8m_mmKtbCYA
+URL:https://www.google.com/maps/search/?api=1&query=CHEEMA%20PALACE%2C%20Bilalpur&query_place_id=ChIJpeYnVQDTHjkR8m_mmKtbCYA
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walima: Lunch
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:walima-dua-2027@rana-wedding
+DTSTAMP:20261231T000000Z
+DTSTART;TZID=Asia/Karachi:20270111T153000
+DTEND;TZID=Asia/Karachi:20270111T155500
+SUMMARY:Walima - Dua
+LOCATION:Cheema Palace\, Deewan Road\, Near Bilal Pur\, Gujranwala
+DESCRIPTION:Location: https://www.google.com/maps/search/?api=1&query=CHEEMA%20PALACE%2C%20Bilalpur&query_place_id=ChIJpeYnVQDTHjkR8m_mmKtbCYA
+URL:https://www.google.com/maps/search/?api=1&query=CHEEMA%20PALACE%2C%20Bilalpur&query_place_id=ChIJpeYnVQDTHjkR8m_mmKtbCYA
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walima: Dua
+TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 END:VCALENDAR

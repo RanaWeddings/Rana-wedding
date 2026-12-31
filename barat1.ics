@@ -23,18 +23,63 @@ DESCRIPTION:Location: https://www.google.com/maps/search/?api=1&query=Rasool%20M
 URL:https://www.google.com/maps/search/?api=1&query=Rasool%20Marquee%2C%20Sargodha-Gujrat%20Road%2C%20Saroki
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Barat of Rana Mohsan tomorrow
+DESCRIPTION:1st Barat in 12 hours
+TRIGGER:-PT12H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
+DESCRIPTION:1st Barat in 6 hours
+TRIGGER:-PT6H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1st Barat in 3 hours
 TRIGGER:-PT3H
-DESCRIPTION:Barat of Rana Mohsan in 3 hours
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
+DESCRIPTION:1st Barat in 1 hour
 TRIGGER:-PT1H
-DESCRIPTION:Barat of Rana Mohsan in 1 hour
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1st Barat: arriving soon - get directions
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1st Barat: arrival time
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:barat1-nikah-2027@rana-wedding
+DTSTAMP:20261231T000000Z
+DTSTART;TZID=Asia/Karachi:20270109T140000
+DTEND;TZID=Asia/Karachi:20270109T142500
+SUMMARY:1st Barat - Nikah
+LOCATION:Rasool Marquee\, Sargodha-Gujrat Road\, Saroki
+DESCRIPTION:Location: https://www.google.com/maps/search/?api=1&query=Rasool%20Marquee%2C%20Sargodha-Gujrat%20Road%2C%20Saroki
+URL:https://www.google.com/maps/search/?api=1&query=Rasool%20Marquee%2C%20Sargodha-Gujrat%20Road%2C%20Saroki
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1st Barat: Nikah
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:barat1-reception-2027@rana-wedding
+DTSTAMP:20261231T000000Z
+DTSTART;TZID=Asia/Karachi:20270109T150000
+DTEND;TZID=Asia/Karachi:20270109T152500
+SUMMARY:1st Barat - Reception
+LOCATION:Rasool Marquee\, Sargodha-Gujrat Road\, Saroki
+DESCRIPTION:Location: https://www.google.com/maps/search/?api=1&query=Rasool%20Marquee%2C%20Sargodha-Gujrat%20Road%2C%20Saroki
+URL:https://www.google.com/maps/search/?api=1&query=Rasool%20Marquee%2C%20Sargodha-Gujrat%20Road%2C%20Saroki
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1st Barat: Reception
+TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 END:VCALENDAR

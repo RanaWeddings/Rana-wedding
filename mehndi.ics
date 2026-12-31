@@ -19,22 +19,32 @@ DTSTART;TZID=Asia/Karachi:20270108T180000
 DTEND;TZID=Asia/Karachi:20270108T223000
 SUMMARY:Mehndi of Rana Mohsan & Rana Farrukh (6:00 PM Pakistan time)
 LOCATION:At our Residence\, Noinkey Village
-DESCRIPTION:Location: https://www.google.com/maps/search/?api=1&query=58CM%2BG26%20Nuinke%2C%20Pakistan
-URL:https://www.google.com/maps/search/?api=1&query=58CM%2BG26%20Nuinke%2C%20Pakistan
+DESCRIPTION:Location: https://maps.app.goo.gl/DnYTGa81X8MNmVkj6
+URL:https://maps.app.goo.gl/DnYTGa81X8MNmVkj6
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Mehndi of Rana Mohsan & Rana Farrukh tomorrow
+DESCRIPTION:Mehndi in 12 hours
+TRIGGER:-PT12H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
+DESCRIPTION:Mehndi in 6 hours
+TRIGGER:-PT6H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mehndi in 3 hours
 TRIGGER:-PT3H
-DESCRIPTION:Mehndi of Rana Mohsan & Rana Farrukh in 3 hours
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
+DESCRIPTION:Mehndi in 1 hour
 TRIGGER:-PT1H
-DESCRIPTION:Mehndi of Rana Mohsan & Rana Farrukh in 1 hour
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mehndi is starting
+TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 END:VCALENDAR
