@@ -190,8 +190,8 @@ c.append(d);const q=x=>d.querySelector(x),T=d.querySelectorAll('text'),full='Dea
 if(document.fonts)document.fonts.load('40px "GNS"').then(()=>dispatchEvent(new Event('resize')));
 const fit=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!im.naturalWidth)return;let kx=w/756,ky=h/1344;if(getComputedStyle(im).objectFit==='contain')kx=ky=Math.min(kx,ky);const ox=(w-756*kx)/2,oy=(h-1344*ky)/2,MAX=420;
 const m=(t,str,z)=>{t.removeAttribute('textLength');t.textContent=str;t.style.fontSize=z+'px';return t.getComputedTextLength()};
-const words=full.split(/\s+/),SZ=34,R=.72;let lines=[full],z=SZ,len=m(T[0],full,z);
-if(len>MAX&&words.length>1){let k=words.findIndex((x,n)=>n>1&&/^(with|and|&)$/i.test(x));if(k<0||k>5)k=Math.min(5,words.length-1);lines=[words.slice(0,k).join(' '),words.slice(k).join(' ')];len=Math.max(m(T[0],lines[0],z),m(T[1],lines[1],z*R))}
+const words=full.replace(/\b([sdwc])\s*[\/\\]\s*o\b\.?/gi,'$1/o').split(/\s+/),SZ=34,R=.72;let lines=[full],z=SZ,len=m(T[0],full,z);
+if(len>MAX&&words.length>1){let k=words.findIndex((x,n)=>n>1&&/^[sdwc]\/o/i.test(x));if(k<0){k=words.findIndex((x,n)=>n>1&&/^(with|and|&)$/i.test(x));if(k<0||k>5)k=Math.min(5,words.length-1)}lines=[words.slice(0,k).join(' '),words.slice(k).join(' ')];len=Math.max(m(T[0],lines[0],z),m(T[1],lines[1],z*R))}
 if(len>MAX)z=Math.floor(SZ*MAX/len);
 let widest=0;T.forEach((t,k)=>{const str=lines[k]||'';let l=str?m(t,str,k?z*R:z):(t.textContent='',0);if(l>MAX){t.setAttribute('textLength',MAX);t.setAttribute('lengthAdjust','spacingAndGlyphs');l=MAX}widest=Math.max(widest,l)});
 const two=lines.length>1,B=two?86:60,H=B+30,W=Math.min(490,Math.max(260,widest+76)),cy=6+B/2;
@@ -282,6 +282,7 @@ function voice(){const score=v=>{const l=v.lang.replace('_','-').toLowerCase();i
  return (l==='en-pk'?60:l==='en-in'?50:l==='en-gb'?10:0)+(/natural|neural|online|enhanced|premium|network/i.test(v.name+v.voiceURI)?25:0)+(/neerja|heera|veena|isha|female/i.test(v.name)?5:0)};
  return synth.getVoices().filter(v=>score(v)>=0).sort((a,b)=>score(b)-score(a))[0]||null}
 const say=(t,v)=>{t=t.replace(/&/g,' and ');return v&&/en[-_](PK|IN)/i.test(v.lang)?t:t.replace(/Iqbal/gi,'Ikbaal').replace(/Mohsan/gi,'Mohsin').replace(/Farrukh/gi,'Farrookh').replace(/Mukhtar/gi,'Mukhtaar')};
+if(b1||b2)page.push('Please scroll down and swipe to view more details.');
 let run=0,timer=0,busy=false,quiet=false,paused=false;
 const bgm=()=>document.getElementById('bgm');
 function duck(){const a=bgm();if(!a)return;quiet=true;a.volume=.12;if(a.volume>.5&&!a.paused){a.pause();paused=true}}
@@ -301,4 +302,15 @@ const snd=document.getElementById('snd');if(snd)snd.addEventListener('click',sto
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 addEventListener('pagehide',stop);
 })()</script>
+<style>#sealhand{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:34px;line-height:1;pointer-events:none;z-index:6}#sealhand i{display:block;font-style:normal;animation:sh 1.2s ease-in-out infinite}@keyframes sh{0%,100%{transform:translateY(10px)}50%{transform:translateY(0)}}</style>
+<script>(()=>{const b=document.getElementById('seal');if(!b)return;const h=document.createElement('span');h.id='sealhand';h.setAttribute('aria-hidden','true');h.innerHTML='<i>👆</i>';b.appendChild(h)})()</script>
+<style>#ev section.on{animation:autoin .9s ease both}@keyframes autoin{from{opacity:.25;transform:translateX(60px)}to{opacity:1;transform:none}}
+#tashand{position:absolute;right:100%;top:50%;margin:-16px -6px 0 0;font-size:30px;line-height:1;pointer-events:none;z-index:6}#tashand i{display:block;font-style:normal;animation:th 1.2s ease-in-out infinite}@keyframes th{0%,100%{transform:translateX(-10px);opacity:.35}60%{transform:translateX(6px);opacity:1}}
+#tasbling{position:absolute;inset:0;border-radius:40px;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,225,140,.75) 50%,transparent 60%) 0 0/300% 100%;animation:tb 1.8s linear infinite}@keyframes tb{from{background-position:100% 0}to{background-position:-50% 0}}</style>
+<script>(()=>{const t=document.getElementById('tas');if(t){const h=document.createElement('span'),b=document.createElement('span');h.id='tashand';h.innerHTML='<i>👉</i>';b.id='tasbling';t.append(b,h);t.addEventListener('click',()=>h.hidden=document.getElementById('tabs').classList.contains('show'))}
+// slow automatic swipe of the event cards while they are on screen; a touch pauses it
+const W=document.getElementById('ev');if(!W)return;const tabs=[...document.querySelectorAll('#tabs .tb')];let seen=false,wait=0,since=0;
+new IntersectionObserver(e=>{seen=e[0].intersectionRatio>.5;since=Date.now()},{threshold:[0,.5,.75]}).observe(W);
+const hold=()=>{wait=Date.now()+15000};['touchstart','pointerdown','wheel'].forEach(k=>W.addEventListener(k,hold,{passive:true}));document.getElementById('tabs').addEventListener('click',hold);
+setInterval(()=>{const now=Date.now();if(!seen||document.hidden||now<wait||now-since<6000)return;const list=tabs.map((x,i)=>x.style.display==='none'?-1:i).filter(i=>i>=0);if(list.length<2)return;show(list[(list.indexOf(n)+1)%list.length]);pick(n);since=now},500)})()</script>
 </body></html>
