@@ -313,4 +313,6 @@ const W=document.getElementById('ev');if(!W)return;const tabs=[...document.query
 new IntersectionObserver(e=>{seen=e[0].intersectionRatio>.5;since=Date.now()},{threshold:[0,.5,.75]}).observe(W);
 const hold=()=>{wait=Date.now()+15000};['touchstart','pointerdown','wheel'].forEach(k=>W.addEventListener(k,hold,{passive:true}));document.getElementById('tabs').addEventListener('click',hold);
 setInterval(()=>{const now=Date.now();if(!seen||document.hidden||now<wait||now-since<6000)return;const list=tabs.map((x,i)=>x.style.display==='none'?-1:i).filter(i=>i>=0);if(list.length<2)return;show(list[(list.indexOf(n)+1)%list.length]);pick(n);since=now},500)})()</script>
+<style>#calhand{position:absolute;margin:0;font-size:30px;line-height:1;pointer-events:none;z-index:6}#calhand i{display:block;font-style:normal;animation:th 1.2s ease-in-out infinite}</style>
+<script>(()=>{const b=document.getElementById('addall');if(!b)return;const h=document.createElement('span');h.id='calhand';h.setAttribute('aria-hidden','true');h.innerHTML='<i>👉</i>';b.parentNode.appendChild(h);const fit=()=>{if(!b.offsetWidth)return;h.style.left=(b.offsetLeft-34)+'px';h.style.top=(b.offsetTop+b.offsetHeight/2-16)+'px'};new ResizeObserver(fit).observe(b);new ResizeObserver(fit).observe(b.parentNode);fit()})()</script>
 </body></html>
