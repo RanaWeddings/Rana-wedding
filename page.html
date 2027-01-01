@@ -294,7 +294,7 @@ function read(lines,delay,repeat){stop();const id=run;busy=true;let i=0;
  if(delay)timer=setTimeout(next,delay);else next()}
 synth.getVoices();
 // every touch on the cover (except the button) speaks the request, unless it is already speaking
-cover.addEventListener('click',e=>{if(!busy&&!seal.contains(e.target))read(['Dear '+name+', kindly press the Tap to Open button below, to unlock and view the complete details.'],0,true)});
+cover.addEventListener('click',e=>{if(!busy&&!seal.contains(e.target))read(['Dear '+name+', kindly tap below to open your invitation.'],0,true)});
 seal.addEventListener('click',()=>read(page,600));
 if(close)close.addEventListener('click',stop);
 const snd=document.getElementById('snd');if(snd)snd.addEventListener('click',stop);
