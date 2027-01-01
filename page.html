@@ -251,44 +251,52 @@ show(list[0]);pick(list[0]);
 })()</script>
 <script id="voice">(()=>{
 const synth=window.speechSynthesis,seal=document.getElementById('seal'),cover=document.getElementById('cover'),close=document.getElementById('close');
-if(!seal||!cover)return;
-const guest=(new URLSearchParams(location.search).get('guest')||'').trim().slice(0,60)||'Guest';
-const full=guest.replace(/faimly|famly|familly/gi,'family');
-const short=full.replace(/[\s,]*(\bwith\b|\band\b|&)?\s*\bfamily\b.*$/i,'').trim()||'Guest';
-// spellings that help an English voice say the names
-const say=t=>t.replace(/Iqbal/gi,'Ik-baal').replace(/Mohsan/gi,'Moh-sin').replace(/Farrukh/gi,'Fur-rookh').replace(/Mukhtar/gi,'Mookh-taar').replace(/Asghar/gi,'Asgar').replace(/Haji/gi,'Haaji').replace(/&/g,' and ');
-// which events this guest's link shows: p has m (Mehndi), 1, 2 (Barats), w (Walima)
-const p=new URLSearchParams(location.search).get('p')||'';
+if(!synth||!seal||!cover)return;
+const q=new URLSearchParams(location.search);
+const raw=(q.get('guest')||'').trim().slice(0,90).replace(/faimly|famly|familly|famliy/gi,'family');
+const withFamily=/\bfamily\b/i.test(raw);
+// spoken name: no "late", no "s/o ..." or father's name, no "with family"
+const name=raw
+ .replace(/\b(s|d|w|c)\s*[\/\\.]\s*o\b.*$/i,'')
+ .replace(/\b(son|daughter|wife|widow|father)\b.*$/i,'')
+ .replace(/\(?\s*\b(late|marhoom|marhum)\b\s*\)?/gi,' ')
+ .replace(/[\s,]*(\bwith\b|\band\b|&)?\s*(\bhis\b|\bher\b)?\s*\bfamily\b.*$/i,'')
+ .replace(/\s+/g,' ').replace(/[\s,&(-]+$/,'').trim()||'Guest';
+const p=q.get('p')||'';
 let has=[...'m12w'].map(c=>p.includes(c));if(!has.includes(true))has=[true,true,true,true];
-const [,b1,b2,wal]=has,walimaOnly=wal&&!b1&&!b2;
-const bless='With the blessings of Almighty Allah.';
-const intro=[bless,'Dear '+short+'.'].concat(/\bfamily\b/i.test(full)?['You are invited with family.']:[]);
-const groom1='Rana Mohsan Iqbal Khan, with the beloved daughter of Mister and Missus Rana Mukhtar Ahmed.';
-const groom2='Rana Farrukh Iqbal Khan, with the beloved daughter of Mister and Missus Haji Asghar Ali.';
-const one=b1!==b2;
-const page=walimaOnly?intro.concat(['Mister and Missus Rana Muhammad Iqbal and family cordially invite you to join us for the Walima Reception of their beloved sons.','Rana Mohsan Iqbal Khan.','And Rana Farrukh Iqbal Khan.'])
- :intro.concat(['Mister and Missus Rana Muhammad Iqbal request the honor of your presence and blessings on the auspicious occasion of the wedding celebrations of their beloved '+(one?'son.':'sons.')]).concat(one?[b1?groom1:groom2]:[groom1,'And '+groom2]);
-let run=0,timer=0,prompted=false,quiet=false,paused=false;
+const [,b1,b2,wal]=has,walimaOnly=has.join()==='false,false,false,true',one=b1!==b2;
+const bless='With the blessings of Almighty Allah, dear '+name+', you are cordially invited'+(withFamily?' with family':'')+'.';
+const parents='Mister and Missus Rana Muhammad Iqbal';
+const g1='Rana Mohsan Iqbal Khan, with the beloved daughter of Mister and Missus Rana Mukhtar Ahmed.';
+const g2='Rana Farrukh Iqbal Khan, with the beloved daughter of Mister and Missus Haji Asghar Ali.';
+let page;
+if(walimaOnly)page=[bless,parents+' and Family cordially invite you to join us for the Walima Reception of their beloved sons,','Rana Mohsan Iqbal Khan and Rana Farrukh Iqbal Khan,','on Monday, 11th January 2027, at Cheema Palace, Deewan Road, Gujranwala.'];
+else{
+ page=[bless,parents+' request the honor of your presence and blessings on the auspicious occasion of the wedding celebrations of their beloved '+(one?'son,':'sons,')];
+ if(!one)page.push(g1,'And '+g2);
+ else if(b1)page.push(g1,'The Barat is on Saturday, 9th January 2027, at 12 noon, at Rasool Marquee, Sargodha Gujrat Road, Saroki.');
+ else page.push(g2,'The Barat is on Sunday, 10th January 2027, at 12 noon, at Season 4 Marquee, Sialkot Daska G T Road, opposite Apex Group of Colleges, Daska.');
+}
+// South Asian English voices say Pakistani names best; natural/online voices sound best
+function voice(){const score=v=>{const l=v.lang.replace('_','-').toLowerCase();if(!l.startsWith('en'))return -1;
+ return (l==='en-pk'?60:l==='en-in'?50:l==='en-gb'?10:0)+(/natural|neural|online|enhanced|premium|network/i.test(v.name+v.voiceURI)?25:0)+(/neerja|heera|veena|isha|female/i.test(v.name)?5:0)};
+ return synth.getVoices().filter(v=>score(v)>=0).sort((a,b)=>score(b)-score(a))[0]||null}
+const say=(t,v)=>{t=t.replace(/&/g,' and ');return v&&/en[-_](PK|IN)/i.test(v.lang)?t:t.replace(/Iqbal/gi,'Ikbaal').replace(/Mohsan/gi,'Mohsin').replace(/Farrukh/gi,'Farrookh').replace(/Mukhtar/gi,'Mukhtaar')};
+let run=0,timer=0,busy=false,quiet=false,paused=false;
 const bgm=()=>document.getElementById('bgm');
-function duck(){const a=bgm();if(!a)return;quiet=true;a.volume=.15;if(a.volume>.5&&!a.paused){a.pause();paused=true}}
-function restore(){const a=bgm();if(!a||!quiet)return;quiet=false;a.volume=1;if(paused&&!document.hidden){a.play().catch(()=>{})}paused=false}
-function stop(){run++;clearTimeout(timer);if(synth)synth.cancel();restore()}
-function voice(){const v=synth.getVoices().filter(x=>/^en/i.test(x.lang));
- const male=/\b(male|asad|rishi|ravi|prabhat|daniel|david|mark|george|ryan|guy|aaron|arthur|fred)\b/i;
- const near=l=>/en[-_](PK|IN)/i.test(l);
- return v.find(x=>male.test(x.name)&&near(x.lang))||v.find(x=>male.test(x.name))||v.find(x=>near(x.lang))||v[0]||null}
-function speak(text,id,done){const u=new SpeechSynthesisUtterance(say(text)),v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';
- u.rate=.88;u.pitch=.75;u.onend=u.onerror=()=>{if(id===run)done()};window.__u=u;synth.speak(u)}
-if(!synth)return;
+function duck(){const a=bgm();if(!a)return;quiet=true;a.volume=.12;if(a.volume>.5&&!a.paused){a.pause();paused=true}}
+function restore(){const a=bgm();if(!a||!quiet)return;quiet=false;a.volume=1;if(paused&&!document.hidden)a.play().catch(()=>{});paused=false}
+function stop(){run++;clearTimeout(timer);synth.cancel();busy=false;restore()}
+function read(lines,delay){stop();const id=run;busy=true;let i=0;
+ const next=()=>{if(id!==run)return;if(i>=lines.length){busy=false;restore();return}
+  const v=voice(),u=new SpeechSynthesisUtterance(say(lines[i++],v));if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';
+  u.rate=.9;u.pitch=1;u.onend=u.onerror=()=>{if(id===run)timer=setTimeout(next,300)};window.__u=u;duck();synth.speak(u)};
+ if(delay)timer=setTimeout(next,delay);else next()}
 synth.getVoices();
-// cover: first touch says the guest's name 3 times, 4 seconds apart
-cover.addEventListener('click',e=>{if(prompted||seal.contains(e.target))return;prompted=true;stop();const id=run;let n=0;
- const once=()=>speak('Dear '+short+', please tap to open.',id,()=>{if(++n<3)timer=setTimeout(once,4000)});once()});
-// book opened: read the first page with the song turned low
-seal.addEventListener('click',()=>{stop();const id=run;duck();let i=0;
- const next=()=>{if(i>=page.length){restore();return}const t=page[i++];speak(t,id,()=>{timer=setTimeout(next,t===bless?1200:350)})};
- timer=setTimeout(()=>{if(id===run){duck();next()}},600)});
-if(close)close.addEventListener('click',()=>{stop();prompted=false});
+// every touch on the cover (except the button) speaks the request, unless it is already speaking
+cover.addEventListener('click',e=>{if(!busy&&!seal.contains(e.target))read(['Dear '+name+', kindly press the "Tap to Open" button below to unlock and view the complete details.'])});
+seal.addEventListener('click',()=>read(page,600));
+if(close)close.addEventListener('click',stop);
 const snd=document.getElementById('snd');if(snd)snd.addEventListener('click',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 addEventListener('pagehide',stop);
