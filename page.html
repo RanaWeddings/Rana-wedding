@@ -290,11 +290,11 @@ function stop(){run++;clearTimeout(timer);synth.cancel();busy=false;restore()}
 function read(lines,delay,repeat){stop();const id=run;busy=true;let i=0;
  const next=()=>{if(id!==run)return;if(i>=lines.length){restore();if(repeat){i=0;timer=setTimeout(next,3000)}else busy=false;return}
   const v=voice(),u=new SpeechSynthesisUtterance(say(lines[i++],v));if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';
-  u.rate=.9;u.pitch=1;u.onend=u.onerror=()=>{if(id===run)timer=setTimeout(next,repeat&&i===1?600:300)};window.__u=u;duck();synth.speak(u)};
+  u.rate=.9;u.pitch=1;u.onend=u.onerror=()=>{if(id===run)timer=setTimeout(next,300)};window.__u=u;duck();synth.speak(u)};
  if(delay)timer=setTimeout(next,delay);else next()}
 synth.getVoices();
 // every touch on the cover (except the button) speaks the request, unless it is already speaking
-cover.addEventListener('click',e=>{if(!busy&&!seal.contains(e.target))read(['Dear '+name+', kindly press the Tap to Open button below,','to unlock and view the complete details.'],0,true)});
+cover.addEventListener('click',e=>{if(!busy&&!seal.contains(e.target))read(['Dear '+name+', kindly press the Tap to Open button below, to unlock and view the complete details.'],0,true)});
 seal.addEventListener('click',()=>read(page,600));
 if(close)close.addEventListener('click',stop);
 const snd=document.getElementById('snd');if(snd)snd.addEventListener('click',stop);
