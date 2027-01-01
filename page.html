@@ -264,7 +264,7 @@ const name=raw
  .replace(/\s+/g,' ').replace(/[\s,&(-]+$/,'').trim()||'Guest';
 const p=q.get('p')||'';
 let has=[...'m12w'].map(c=>p.includes(c));if(!has.includes(true))has=[true,true,true,true];
-const [,b1,b2,wal]=has,walimaOnly=has.join()==='false,false,false,true',one=b1!==b2;
+const [,b1,b2,wal]=has,walimaOnly=has.join()==='false,false,false,true',one=b1!==b2&&!wal;
 const bless='With the blessings of Almighty Allah, dear '+name+', you are cordially invited'+(withFamily?' with family':'')+'.';
 const parents='Mister and Missus Rana Muhammad Iqbal';
 const g1='Rana Mohsan Iqbal Khan, with the beloved daughter of Mister and Missus Rana Mukhtar Ahmed.';
@@ -287,14 +287,14 @@ const bgm=()=>document.getElementById('bgm');
 function duck(){const a=bgm();if(!a)return;quiet=true;a.volume=.12;if(a.volume>.5&&!a.paused){a.pause();paused=true}}
 function restore(){const a=bgm();if(!a||!quiet)return;quiet=false;a.volume=1;if(paused&&!document.hidden)a.play().catch(()=>{});paused=false}
 function stop(){run++;clearTimeout(timer);synth.cancel();busy=false;restore()}
-function read(lines,delay){stop();const id=run;busy=true;let i=0;
- const next=()=>{if(id!==run)return;if(i>=lines.length){busy=false;restore();return}
+function read(lines,delay,repeat){stop();const id=run;busy=true;let i=0;
+ const next=()=>{if(id!==run)return;if(i>=lines.length){restore();if(repeat){i=0;timer=setTimeout(next,3000)}else busy=false;return}
   const v=voice(),u=new SpeechSynthesisUtterance(say(lines[i++],v));if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';
-  u.rate=.9;u.pitch=1;u.onend=u.onerror=()=>{if(id===run)timer=setTimeout(next,300)};window.__u=u;duck();synth.speak(u)};
+  u.rate=.9;u.pitch=1;u.onend=u.onerror=()=>{if(id===run)timer=setTimeout(next,repeat&&i===1?600:300)};window.__u=u;duck();synth.speak(u)};
  if(delay)timer=setTimeout(next,delay);else next()}
 synth.getVoices();
 // every touch on the cover (except the button) speaks the request, unless it is already speaking
-cover.addEventListener('click',e=>{if(!busy&&!seal.contains(e.target))read(['Dear '+name+', kindly press the "Tap to Open" button below to unlock and view the complete details.'])});
+cover.addEventListener('click',e=>{if(!busy&&!seal.contains(e.target))read(['Dear '+name+', kindly press the Tap to Open button below,','to unlock and view the complete details.'],0,true)});
 seal.addEventListener('click',()=>read(page,600));
 if(close)close.addEventListener('click',stop);
 const snd=document.getElementById('snd');if(snd)snd.addEventListener('click',stop);
